@@ -1,0 +1,78 @@
+{% extends "base.html" %}
+
+{% block title %}{{ page.meta_title|default:page.heading }}{% endblock %}
+{% block meta_description %}{{ page.meta_description|default:page.intro_text }}{% endblock %}
+
+{% block content %}
+
+  <section class="section pb-4">
+    <div class="container">
+      <div class="section-heading mx-auto text-center">
+        <p class="eyebrow">What We Offer</p>
+        <h1 class="mb-3">{{ page.heading }}</h1>
+        {% if page.intro_text %}<p class="text-muted-brand fs-5">{{ page.intro_text }}</p>{% endif %}
+      </div>
+    </div>
+  </section>
+
+  {# =================== US-3.4: specialised add-ons, highlighted =================== #}
+  {% if addon_services %}
+    <section class="pb-4">
+      <div class="container">
+        <div class="p-4 rounded-3" style="background-color: rgba(232,163,61,0.1); border: 1px solid rgba(232,163,61,0.3);">
+          <p class="eyebrow mb-2"><i class="bi bi-stars me-1" aria-hidden="true"></i>Specialised Add-On Services</p>
+          <p class="text-muted-brand mb-3">Available on top of any standard package:</p>
+          <div class="d-flex flex-wrap gap-2">
+            {% for addon in addon_services %}
+              <a href="#{{ addon.category.slug }}" class="badge-addon text-decoration-none">{{ addon.name }}</a>
+            {% endfor %}
+          </div>
+        </div>
+      </div>
+    </section>
+  {% endif %}
+
+  {# =================== US-3.1, US-3.2, US-3.3: categories + sub-services =================== #}
+  <section class="section pt-0">
+    <div class="container d-flex flex-column gap-5">
+      {% for category in service_categories %}
+        <div id="{{ category.slug }}" class="row g-4 align-items-start">
+          <div class="col-lg-4">
+            <div class="icon-badge mb-3">
+              <i class="bi {{ category.icon_class }}" aria-hidden="true"></i>
+            </div>
+            <h2 class="h3">{{ category.name }}</h2>
+            <p class="text-muted-brand">{{ category.short_description }}</p>
+            <a href="{% url 'quotes:contact' %}?service={{ category.slug }}#quote-form" class="btn btn-outline-primary">
+              Request a Quote <i class="bi bi-arrow-right" aria-hidden="true"></i>
+            </a>
+          </div>
+          <div class="col-lg-8">
+            <ul class="list-group list-group-flush">
+              {% for sub in category.sub_services.all %}
+                <li class="list-group-item d-flex justify-content-between align-items-start bg-transparent border-bottom py-3">
+                  <div>
+                    <div class="fw-semibold">
+                      {{ sub.name }}
+                      {% if sub.is_addon %}<span class="badge-addon ms-2">Add-on</span>{% endif %}
+                    </div>
+                    {% if sub.description %}<div class="text-muted-brand small">{{ sub.description }}</div>{% endif %}
+                  </div>
+                </li>
+              {% endfor %}
+            </ul>
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+  </section>
+
+  <section class="py-5" style="background-color: var(--color-primary); color: #fff;">
+    <div class="container text-center">
+      <h2 class="mb-3">Can't find exactly what you need?</h2>
+      <p class="mb-4">Tell us the details and we'll put together a plan for you.</p>
+      <a href="{% url 'quotes:contact' %}#quote-form" class="btn btn-accent btn-lg">Get a Free Quote</a>
+    </div>
+  </section>
+
+{% endblock %}

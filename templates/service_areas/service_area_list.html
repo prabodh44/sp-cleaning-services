@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+
+{% block title %}{{ page.meta_title|default:page.heading }}{% endblock %}
+{% block meta_description %}{{ page.meta_description|default:page.intro_text }}{% endblock %}
+
+{% block content %}
+
+  <section class="section">
+    <div class="container">
+      <div class="section-heading mx-auto text-center mb-5">
+        <p class="eyebrow">Where We Work</p>
+        <h1 class="mb-3">{{ page.heading }}</h1>
+        {% if page.intro_text %}<p class="text-muted-brand fs-5">{{ page.intro_text }}</p>{% endif %}
+      </div>
+
+      {# =================== US-4.1, US-4.2: suburbs grouped by region =================== #}
+      <div class="row g-4">
+        {% for region in regions %}
+          {% if region.suburbs.all %}
+            <div class="col-md-6 col-lg-4">
+              <div class="region-card">
+                <h2 class="h5 mb-3"><i class="bi bi-geo-alt-fill text-primary me-2" aria-hidden="true"></i>{{ region.name }}</h2>
+                <div>
+                  {% for suburb in region.suburbs.all %}
+                    <span class="suburb-pill">{{ suburb.name }}</span>
+                  {% endfor %}
+                </div>
+              </div>
+            </div>
+          {% endif %}
+        {% endfor %}
+
+        {% if unassigned_suburbs %}
+          <div class="col-md-6 col-lg-4">
+            <div class="region-card">
+              <h2 class="h5 mb-3"><i class="bi bi-geo-alt-fill text-primary me-2" aria-hidden="true"></i>Other Areas</h2>
+              <div>
+                {% for suburb in unassigned_suburbs %}
+                  <span class="suburb-pill">{{ suburb.name }}</span>
+                {% endfor %}
+              </div>
+            </div>
+          </div>
+        {% endif %}
+      </div>
+
+      {% if not regions and not unassigned_suburbs %}
+        <p class="text-muted-brand text-center">Service areas will be listed here soon. Add suburbs from the Django admin.</p>
+      {% endif %}
+
+      <p class="text-muted-brand text-center mt-5">
+        Don't see your suburb listed? <a href="{% url 'quotes:contact' %}#quote-form">Get in touch</a> -- we may still be able to help.
+      </p>
+    </div>
+  </section>
+
+{% endblock %}

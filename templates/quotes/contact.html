@@ -1,0 +1,125 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}{{ page.meta_title|default:page.heading }}{% endblock %}
+{% block meta_description %}{{ page.meta_description|default:page.intro_text }}{% endblock %}
+
+{% block content %}
+
+  <section class="section">
+    <div class="container">
+      <div class="section-heading mx-auto text-center mb-5">
+        <p class="eyebrow">Get In Touch</p>
+        <h1 class="mb-3">{{ page.heading }}</h1>
+        {% if page.intro_text %}<p class="text-muted-brand fs-5">{{ page.intro_text }}</p>{% endif %}
+      </div>
+
+      <div class="row g-5">
+
+        {# =================== US-6.1: detailed quote request form =================== #}
+        <div class="col-lg-7 order-lg-1" id="quote-form">
+          <div class="quote-form-card">
+            <h2 class="h4 mb-4">Request a Free Quote</h2>
+
+            {# Non-field errors (e.g. "provide a phone or email") shown once at the top #}
+            {% if form.non_field_errors %}
+              <div class="alert alert-danger" role="alert">
+                {% for error in form.non_field_errors %}<div>{{ error }}</div>{% endfor %}
+              </div>
+            {% endif %}
+
+            <form method="post" novalidate>
+              {% csrf_token %}
+
+              {% include "quotes/_form_field.html" with field=form.name %}
+
+              <div class="row">
+                <div class="col-sm-6">{% include "quotes/_form_field.html" with field=form.phone %}</div>
+                <div class="col-sm-6">{% include "quotes/_form_field.html" with field=form.email %}</div>
+              </div>
+
+              <div class="row">
+                <div class="col-sm-6">{% include "quotes/_form_field.html" with field=form.service_category %}</div>
+                <div class="col-sm-6">{% include "quotes/_form_field.html" with field=form.property_type %}</div>
+              </div>
+
+              <div class="row">
+                <div class="col-sm-6">
+                  {# data-initial lets quote_form.js re-select this value after it rebuilds the options for the chosen category #}
+                  <div class="mb-3">
+                    <label for="{{ form.sub_service.id_for_label }}" class="form-label">{{ form.sub_service.label }}</label>
+                    <select name="{{ form.sub_service.html_name }}" id="{{ form.sub_service.id_for_label }}"
+                            class="form-select" data-initial="{{ form.sub_service.value|default_if_none:'' }}">
+                      {% for value, label in form.sub_service.field.choices %}
+                        <option value="{{ value }}" {% if form.sub_service.value|stringformat:"s" == value|stringformat:"s" %}selected{% endif %}>{{ label }}</option>
+                      {% endfor %}
+                    </select>
+                    {% for error in form.sub_service.errors %}
+                      <div class="text-danger small mt-1"><i class="bi bi-exclamation-circle me-1" aria-hidden="true"></i>{{ error }}</div>
+                    {% endfor %}
+                  </div>
+                </div>
+                <div class="col-sm-6">{% include "quotes/_form_field.html" with field=form.suburb %}</div>
+              </div>
+
+              {% include "quotes/_form_field.html" with field=form.message %}
+
+              <button type="submit" class="btn btn-accent btn-lg w-100 mt-2">
+                Get My Free Quote <i class="bi bi-send-fill ms-1" aria-hidden="true"></i>
+              </button>
+              <p class="text-muted-brand small mt-3 mb-0">
+                <span class="text-danger">*</span> Required. We'll only use your details to respond to this enquiry.
+              </p>
+            </form>
+          </div>
+        </div>
+
+        {# =================== US-6.4, US-6.5: alternative contact details =================== #}
+        <div class="col-lg-5 order-lg-2">
+          <h2 class="h4 mb-4">Other Ways to Reach Us</h2>
+
+          <div class="contact-detail">
+            <div class="icon-badge"><i class="bi bi-telephone-fill" aria-hidden="true"></i></div>
+            <div>
+              <div class="fw-semibold">Call Us</div>
+              <a href="tel:{{ site_settings.phone|cut:' ' }}" class="fs-5">{{ site_settings.phone }}</a>
+            </div>
+          </div>
+
+          <div class="contact-detail">
+            <div class="icon-badge"><i class="bi bi-envelope-fill" aria-hidden="true"></i></div>
+            <div>
+              <div class="fw-semibold">Email Us</div>
+              <a href="mailto:{{ site_settings.email }}" class="fs-5">{{ site_settings.email }}</a>
+            </div>
+          </div>
+
+          {% if site_settings.address %}
+            <div class="contact-detail">
+              <div class="icon-badge"><i class="bi bi-geo-alt-fill" aria-hidden="true"></i></div>
+              <div>
+                <div class="fw-semibold">Find Us</div>
+                <div class="fs-5">{{ site_settings.address }}</div>
+              </div>
+            </div>
+          {% endif %}
+
+          <div class="p-4 rounded-3 mt-4" style="background-color: rgba(20,107,100,0.06);">
+            <p class="mb-0 small text-muted-brand">
+              <i class="bi bi-clock-history me-1" aria-hidden="true"></i>
+              We aim to respond to every enquiry within one business day.
+            </p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  {# Data for quote_form.js: {category_id: [{id, name, is_addon}, ...]} #}
+  {{ subservices_by_category|json_script:"subservices-data" }}
+{% endblock %}
+
+{% block extra_js %}
+  <script src="{% static 'js/quote_form.js' %}"></script>
+{% endblock %}

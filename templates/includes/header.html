@@ -1,0 +1,52 @@
+{% url 'core:home' as home_url %}
+{% url 'core:about' as about_url %}
+{% url 'services:service_list' as services_url %}
+{% url 'service_areas:service_area_list' as areas_url %}
+{% url 'gallery:gallery' as gallery_url %}
+{% url 'quotes:contact' as contact_url %}
+
+{# --- Utility bar: phone/email always one tap away, even on mobile (US-1.4, US-6.5) --- #}
+<div class="utility-bar py-1">
+  <div class="container d-flex justify-content-end gap-3">
+    <a href="tel:{{ site_settings.phone|cut:' ' }}" aria-label="Call {{ site_settings.business_name }}">
+      <i class="bi bi-telephone-fill" aria-hidden="true"></i>
+      <span class="d-none d-sm-inline">{{ site_settings.phone }}</span>
+    </a>
+    <a href="mailto:{{ site_settings.email }}" aria-label="Email {{ site_settings.business_name }}">
+      <i class="bi bi-envelope-fill" aria-hidden="true"></i>
+      <span class="d-none d-sm-inline">{{ site_settings.email }}</span>
+    </a>
+  </div>
+</div>
+
+<header class="site-header sticky-top">
+  <nav class="navbar navbar-expand-lg py-3">
+    <div class="container">
+      <a class="navbar-brand" href="{{ home_url }}">
+        {% if site_settings.logo %}
+          <img src="{{ site_settings.logo.url }}" alt="{{ site_settings.business_name }} logo">
+        {% else %}
+          <i class="bi bi-droplet-fill" aria-hidden="true"></i>
+        {% endif %}
+        <span>{{ site_settings.business_name }}</span>
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav"
+              aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="mainNav">
+        <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-2">
+          <li class="nav-item"><a class="nav-link {% if request.path == home_url %}active{% endif %}" href="{{ home_url }}">Home</a></li>
+          <li class="nav-item"><a class="nav-link {% if request.path == about_url %}active{% endif %}" href="{{ about_url }}">About Us</a></li>
+          <li class="nav-item"><a class="nav-link {% if request.path == services_url %}active{% endif %}" href="{{ services_url }}">Services</a></li>
+          <li class="nav-item"><a class="nav-link {% if request.path == areas_url %}active{% endif %}" href="{{ areas_url }}">Service Areas</a></li>
+          <li class="nav-item"><a class="nav-link {% if request.path == gallery_url %}active{% endif %}" href="{{ gallery_url }}">Our Work</a></li>
+          <li class="nav-item"><a class="nav-link {% if request.path == contact_url %}active{% endif %}" href="{{ contact_url }}">Contact</a></li>
+          <li class="nav-item mt-2 mt-lg-0 ms-lg-2">
+            <a class="btn btn-accent btn-sm w-100" href="{{ contact_url }}#quote-form">Get a Free Quote</a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+</header>

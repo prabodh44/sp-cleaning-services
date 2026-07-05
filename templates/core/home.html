@@ -1,0 +1,86 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}{{ hero.meta_title|default:site_settings.business_name }}{% endblock %}
+{% block meta_description %}{{ hero.meta_description|default:hero.intro_text }}{% endblock %}
+
+{% block content %}
+
+  {# =================== US-1.1: Hero banner =================== #}
+  <section class="hero" {% if hero.background_image %}style="background-image: url('{{ hero.background_image.url }}');"{% endif %}
+           role="img" aria-label="{{ hero.background_image_alt }}">
+    <div class="container">
+      <div class="row">
+        <div class="col-lg-8">
+          {% if site_settings.logo %}
+            <img src="{{ site_settings.logo.url }}" alt="{{ site_settings.business_name }} logo" class="mb-3" style="max-height: 64px; width: auto;">
+          {% endif %}
+          <p class="eyebrow">{{ site_settings.business_name }}</p>
+          <h1 class="tagline mb-3">{{ site_settings.tagline }}</h1>
+          <p class="intro mb-4">{{ hero.intro_text }}</p>
+          <a href="{% url 'quotes:contact' %}#quote-form" class="btn btn-accent btn-lg">
+            {{ hero.cta_text }}
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  {# =================== US-1.2: Service category summary =================== #}
+  <section class="section">
+    <div class="container">
+      <div class="section-heading mb-5">
+        <p class="eyebrow">What We Offer</p>
+        <h2>{{ page.heading }}</h2>
+        {% if page.intro_text %}<p class="text-muted-brand">{{ page.intro_text }}</p>{% endif %}
+      </div>
+
+      <div class="row g-4">
+        {% for category in service_categories %}
+          <div class="col-sm-6 col-lg-4 col-xl-3">
+            <a href="{% url 'services:service_list' %}#{{ category.slug }}" class="text-decoration-none text-reset d-block h-100">
+              <div class="card-service">
+                <div class="icon-badge">
+                  <i class="bi {{ category.icon_class }}" aria-hidden="true"></i>
+                </div>
+                <h3 class="h5 mb-2">{{ category.name }}</h3>
+                <p class="text-muted-brand mb-0 small">{{ category.short_description }}</p>
+              </div>
+            </a>
+          </div>
+        {% endfor %}
+      </div>
+    </div>
+  </section>
+
+  {# =================== US-1.3: Trust badges =================== #}
+  {% if trust_badges %}
+    <section class="section pt-0">
+      <div class="container">
+        <div class="row g-4 justify-content-center">
+          {% for badge in trust_badges %}
+            <div class="col-6 col-md-4 col-lg-2">
+              <div class="trust-badge">
+                <div class="icon-badge">
+                  <i class="bi {{ badge.icon_class }}" aria-hidden="true"></i>
+                </div>
+                <h3 class="h6 mb-1">{{ badge.title }}</h3>
+                {% if badge.description %}<p class="text-muted-brand small mb-0">{{ badge.description }}</p>{% endif %}
+              </div>
+            </div>
+          {% endfor %}
+        </div>
+      </div>
+    </section>
+  {% endif %}
+
+  {# =================== Closing call to action =================== #}
+  <section class="py-5" style="background-color: var(--color-primary); color: #fff;">
+    <div class="container text-center">
+      <h2 class="mb-3">Ready for a spotless space?</h2>
+      <p class="mb-4">Get a free, no-obligation quote in minutes.</p>
+      <a href="{% url 'quotes:contact' %}#quote-form" class="btn btn-accent btn-lg">Get a Free Quote</a>
+    </div>
+  </section>
+
+{% endblock %}

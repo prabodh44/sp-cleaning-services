@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+
+{% block title %}{{ page.meta_title|default:page.heading }}{% endblock %}
+{% block meta_description %}{{ page.meta_description|default:page.intro_text }}{% endblock %}
+
+{% block content %}
+
+  <section class="section">
+    <div class="container">
+      <div class="section-heading mx-auto text-center mb-5">
+        <p class="eyebrow">See the Difference</p>
+        <h1 class="mb-3">{{ page.heading }}</h1>
+        {% if page.intro_text %}<p class="text-muted-brand fs-5">{{ page.intro_text }}</p>{% endif %}
+      </div>
+
+      {# =================== US-5.1: photo gallery of completed jobs =================== #}
+      {% if images %}
+        <div class="row g-4">
+          {% for photo in images %}
+            <div class="col-sm-6 col-lg-4">
+              <div class="gallery-item">
+                <img src="{{ photo.image.url }}" alt="{{ photo.alt_text }}" loading="lazy">
+                {% if photo.caption %}<p class="caption mb-0">{{ photo.caption }}</p>{% endif %}
+              </div>
+            </div>
+          {% endfor %}
+        </div>
+      {% else %}
+        <div class="text-center text-muted-brand">
+          <i class="bi bi-images display-4 d-block mb-3" aria-hidden="true"></i>
+          <p>Photos of recent jobs will appear here soon. Add them from the Django admin under "Our Work Gallery".</p>
+        </div>
+      {% endif %}
+    </div>
+  </section>
+
+  <section class="py-5" style="background-color: var(--color-primary); color: #fff;">
+    <div class="container text-center">
+      <h2 class="mb-3">Like what you see?</h2>
+      <p class="mb-4">Get a free, no-obligation quote for your space.</p>
+      <a href="{% url 'quotes:contact' %}#quote-form" class="btn btn-accent btn-lg">Get a Free Quote</a>
+    </div>
+  </section>
+
+{% endblock %}

@@ -1,0 +1,49 @@
+<footer class="site-footer">
+  <div class="container">
+    <div class="row gy-4">
+      <div class="col-md-4">
+        <h5>{{ site_settings.business_name }}</h5>
+        <p>{{ site_settings.footer_text }}</p>
+        {% if site_settings.facebook_url or site_settings.instagram_url %}
+          <div class="d-flex gap-3 fs-5">
+            {% if site_settings.facebook_url %}
+              <a href="{{ site_settings.facebook_url }}" aria-label="Facebook" target="_blank" rel="noopener">
+                <i class="bi bi-facebook" aria-hidden="true"></i>
+              </a>
+            {% endif %}
+            {% if site_settings.instagram_url %}
+              <a href="{{ site_settings.instagram_url }}" aria-label="Instagram" target="_blank" rel="noopener">
+                <i class="bi bi-instagram" aria-hidden="true"></i>
+              </a>
+            {% endif %}
+          </div>
+        {% endif %}
+      </div>
+
+      <div class="col-md-4">
+        <h5>Quick Links</h5>
+        <ul class="list-unstyled d-flex flex-column gap-2">
+          <li><a href="{% url 'services:service_list' %}">Our Services</a></li>
+          <li><a href="{% url 'service_areas:service_area_list' %}">Service Areas</a></li>
+          <li><a href="{% url 'gallery:gallery' %}">Our Work</a></li>
+          <li><a href="{% url 'quotes:contact' %}#quote-form">Get a Free Quote</a></li>
+        </ul>
+      </div>
+
+      <div class="col-md-4">
+        <h5>Get In Touch</h5>
+        <ul class="list-unstyled d-flex flex-column gap-2">
+          <li><a href="tel:{{ site_settings.phone|cut:' ' }}"><i class="bi bi-telephone-fill me-2" aria-hidden="true"></i>{{ site_settings.phone }}</a></li>
+          <li><a href="mailto:{{ site_settings.email }}"><i class="bi bi-envelope-fill me-2" aria-hidden="true"></i>{{ site_settings.email }}</a></li>
+          {% if site_settings.address %}
+            <li><i class="bi bi-geo-alt-fill me-2" aria-hidden="true"></i>{{ site_settings.address }}</li>
+          {% endif %}
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom text-center">
+      &copy; {% now "Y" %} {{ site_settings.business_name }}. All rights reserved.
+    </div>
+  </div>
+</footer>

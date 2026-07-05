@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+
+{% block title %}{{ page.meta_title|default:page.heading }}{% endblock %}
+{% block meta_description %}{{ page.meta_description|default:page.intro_text }}{% endblock %}
+
+{% block content %}
+
+  <section class="section">
+    <div class="container">
+      <div class="row justify-content-center">
+        <div class="col-lg-8 text-center section-heading mx-auto">
+          <p class="eyebrow">About Us</p>
+          <h1 class="mb-4">{{ page.heading }}</h1>
+        </div>
+      </div>
+      <div class="row justify-content-center">
+        <div class="col-lg-8">
+          {# intro_text may contain multiple paragraphs entered in the admin; #}
+          {# `linebreaks` turns blank-line-separated text into real <p> tags. #}
+          <div class="fs-5 text-muted-brand">{{ page.intro_text|linebreaks }}</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  {# =================== US-2.2: why we're trustworthy =================== #}
+  {# Reuses the same Trust Badges shown on the homepage, so "insured, #}
+  {# experienced, eco-friendly" only needs to be maintained in one place. #}
+  {% if trust_badges %}
+    <section class="section pt-0">
+      <div class="container">
+        <div class="section-heading text-center mx-auto mb-5">
+          <h2>Why Choose Us</h2>
+        </div>
+        <div class="row g-4 justify-content-center">
+          {% for badge in trust_badges %}
+            <div class="col-6 col-md-4 col-lg-2">
+              <div class="trust-badge">
+                <div class="icon-badge">
+                  <i class="bi {{ badge.icon_class }}" aria-hidden="true"></i>
+                </div>
+                <h3 class="h6 mb-1">{{ badge.title }}</h3>
+                {% if badge.description %}<p class="text-muted-brand small mb-0">{{ badge.description }}</p>{% endif %}
+              </div>
+            </div>
+          {% endfor %}
+        </div>
+      </div>
+    </section>
+  {% endif %}
+
+  <section class="py-5" style="background-color: var(--color-primary); color: #fff;">
+    <div class="container text-center">
+      <h2 class="mb-3">Ready to work with us?</h2>
+      <p class="mb-4">Get a free, no-obligation quote in minutes.</p>
+      <a href="{% url 'quotes:contact' %}#quote-form" class="btn btn-accent btn-lg">Get a Free Quote</a>
+    </div>
+  </section>
+
+{% endblock %}

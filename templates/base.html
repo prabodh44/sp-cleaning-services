@@ -1,0 +1,47 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  {# --- SEO (US-8.3): every page sets its own <title> and meta description, --- #}
+  {# --- either from a CMS-editable PageContent row or a sensible fallback.  --- #}
+  <title>{% block title %}{{ site_settings.business_name }}{% endblock %} | {{ site_settings.tagline }}</title>
+  <meta name="description" content="{% block meta_description %}{{ site_settings.footer_text }}{% endblock %}">
+
+  {# Favicon placeholder: replace with a real one once the client supplies a logo. #}
+  <link rel="icon" href="data:,">
+
+  {# Google Fonts: Space Grotesk (display/headings) + Inter (body text) #}
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  {# Bootstrap 5.3 (CSS) + Bootstrap Icons, both via CDN per the project's tech stack #}
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-icons/1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+
+  {# Project design system (see file header comment for the full token list) #}
+  <link href="{% static 'css/style.css' %}" rel="stylesheet">
+
+  {% block extra_css %}{% endblock %}
+</head>
+<body>
+  <a class="visually-hidden-focusable btn btn-primary position-absolute m-2" href="#main-content">Skip to main content</a>
+
+  {% include "includes/header.html" %}
+
+  {% include "includes/messages.html" %}
+
+  <main id="main-content">
+    {% block content %}{% endblock %}
+  </main>
+
+  {% include "includes/footer.html" %}
+
+  {# Bootstrap bundle (includes Popper) powers the responsive nav toggle #}
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/js/bootstrap.bundle.min.js"></script>
+  {% block extra_js %}{% endblock %}
+</body>
+</html>
