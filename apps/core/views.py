@@ -35,7 +35,7 @@ def about(request):
     """About Us page: company story/values + trust points (Epic 2)."""
     page = PageContent.get(
         PageContent.ABOUT,
-        default_heading="About SP Cleaning Services",
+        default_heading="About SP Facilities Management",
         default_intro=(
             "Tell your customers your story here: how the business started, what you "
             "stand for, and why customers choose you. Edit this from the Django admin "

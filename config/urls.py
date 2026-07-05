@@ -13,8 +13,8 @@ from django.urls import include, path
 
 # Branding for the Django admin so it's obviously "this business's" admin
 # area rather than a generic Django install (US-7.1).
-admin.site.site_header = "SP Cleaning Services Admin"
-admin.site.site_title = "SP Cleaning Services Admin"
+admin.site.site_header = "SP Facilities Management Admin"
+admin.site.site_title = "SP Facilities Management Admin"
 admin.site.index_title = "Website Content Management"
 
 urlpatterns = [

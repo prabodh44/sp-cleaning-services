@@ -1,6 +1,6 @@
-# SP Cleaning Services -- Website (MVP)
+# SP Facilities Management -- Website (MVP)
 
-A Django + Bootstrap website for SP Cleaning Services, built from the Epic
+A Django + Bootstrap website SP Facilities Management, built from the Epic
 1-8 user stories. This README covers how to run the project, how it's
 organised, and exactly what is (and isn't) included in this MVP.
 

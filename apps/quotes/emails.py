@@ -78,11 +78,11 @@ def send_confirmation_email(quote_request):
     if not quote_request.email:
         return False
 
-    subject = "We've received your quote request - SP Cleaning Services"
+    subject = "We've received your quote request - SP Facilities Management"
     lines = [
         f"Hi {quote_request.name},",
         "",
-        "Thanks for reaching out to SP Cleaning Services! We've received your "
+        "Thanks for reaching out to SP Facilities Management! We've received your "
         "quote request and one of our team will be in touch shortly.",
         "",
         "Here's a summary of what you sent us:",
@@ -94,7 +94,7 @@ def send_confirmation_email(quote_request):
         "If any of these details are incorrect, just reply to this email.",
         "",
         "Kind regards,",
-        "SP Cleaning Services",
+        "SP Facilities Management",
     ]
     body = "\n".join(lines)
 
